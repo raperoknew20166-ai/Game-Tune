@@ -623,7 +623,7 @@
   "TrayOptimize": ["Optimize", "Оптимизировать", "Оптимізувати"],
   "TrayOverlay": ["In-game overlay", "Оверлей в играх", "Оверлей в іграх"],
   "TrayExit": ["Exit", "Выход", "Вихід"],
-  "Hardware": ["BIOS and memory", "BIOS и память", "BIOS і пам'ять"],
+  "Hardware": ["BIOS & memory", "BIOS и память", "BIOS і пам'ять"],
   "HardwareText": ["What is installed in this PC, whether the BIOS is current on the manufacturer's site, how the memory runs and what to set in BIOS. GameTune never flashes the BIOS itself: it prepares the file and walks you through the board's own utility.", "Что стоит в этом ПК, свежий ли BIOS на сайте производителя, как работает память и что выставить в BIOS. Сам GameTune BIOS не прошивает: он готовит файл и ведёт по шагам во встроенной утилите платы.", "Що стоїть у цьому ПК, чи свіжий BIOS на сайті виробника, як працює пам'ять і що виставити в BIOS. Сам GameTune BIOS не прошиває: він готує файл і веде крок за кроком у вбудованій утиліті плати."],
   "HwLoading": ["Reading the board, BIOS and memory…", "Читаем плату, BIOS и память…", "Читаємо плату, BIOS і пам'ять…"],
   "HwCheckingSite": ["Checking the manufacturer's site…", "Проверяем сайт производителя…", "Перевіряємо сайт виробника…"],

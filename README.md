@@ -22,6 +22,10 @@
   <img alt="Status: preview" src="https://img.shields.io/badge/status-preview-orange">
 </p>
 
+<p align="center">
+  <img src="docs/images/screenshots/home.png" alt="GameTune home screen with the Optimize button" width="900">
+</p>
+
 ---
 
 ## What it does
@@ -36,6 +40,12 @@
 - **Monitoring and in-game overlay** — GPU/CPU clocks, temperatures, load, power, VRAM, RAM, disk, network, FPS, frame time and 1% low. Pick any set of metrics; position, size, opacity and layout are adjustable; `Ctrl+Shift+F10` toggles it. No kernel drivers and nothing injected into games, so it is safe with anti-cheat.
 - **Tray** — minimizing sends GameTune to the notification area, with quick actions on right-click.
 - **Languages** — English, Russian and Ukrainian.
+
+## Screenshots
+
+| Windows tuning | Monitoring and overlay | Cleanup |
+| --- | --- | --- |
+| <img src="docs/images/screenshots/tuning.png" alt="Windows tuning page"> | <img src="docs/images/screenshots/monitoring.png" alt="Monitoring page with overlay settings"> | <img src="docs/images/screenshots/cleanup.png" alt="Cleanup page"> |
 
 ## Install
 

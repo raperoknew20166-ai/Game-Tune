@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Navigation: "BIOS and memory" no longer gets cut off — the English label is now "BIOS & memory" and the side menu is wider.
+
 ## 0.5.0-preview.5
 
 - Windows installer `GameTune-Setup-0.5.0-preview.5.exe` (NSIS, `installer/`): English, Russian and Ukrainian chosen
