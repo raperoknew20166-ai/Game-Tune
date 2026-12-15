@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GameTuneStartupVmTrial)' == 'true'">
+    <DefineConstants>$(DefineConstants);GAMETUNE_STARTUP_VM_TRIAL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameTune.Startup.Tests" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GameTuneStartupVmTrial)' != 'true'">
+    <Compile Remove="WindowsRunSlot.cs" />
+  </ItemGroup>
+</Project>

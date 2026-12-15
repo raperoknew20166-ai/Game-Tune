@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem / Проблема безопасности
+    url: https://github.com/raperoknew20166-ai/Game-Tune/security/advisories/new
+    about: Report privately, without public details. / Сообщите приватно, без публичных подробностей.

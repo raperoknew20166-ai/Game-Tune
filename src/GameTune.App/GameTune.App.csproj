@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>GameTune</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>GameTune</Product>
+    <ApplicationIcon>Assets\gametune.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GameTune.Diagnostics/GameTune.Diagnostics.csproj" />
+    <ProjectReference Include="../GameTune.Storage/GameTune.Storage.csproj" />
+    <ProjectReference Include="../GameTune.Optimization/GameTune.Optimization.csproj" />
+    <ProjectReference Include="../GameTune.Network/GameTune.Network.csproj" />
+    <ProjectReference Include="../GameTune.Maintenance/GameTune.Maintenance.csproj" />
+    <ProjectReference Include="../GameTune.SystemTools/GameTune.SystemTools.csproj" />
+    <ProjectReference Include="../GameTune.Telemetry/GameTune.Telemetry.csproj" />
+    <ProjectReference Include="../GameTune.Gpu/GameTune.Gpu.csproj" />
+    <ProjectReference Include="../GameTune.Frames/GameTune.Frames.csproj" />
+    <ProjectReference Include="../GameTune.Tuning/GameTune.Tuning.csproj" />
+    <ProjectReference Include="../GameTune.Monitor/GameTune.Monitor.csproj" />
+    <ProjectReference Include="../GameTune.Hardware/GameTune.Hardware.csproj" />
+    <EmbeddedResource Include="Strings.json" LogicalName="GameTune.Strings.json" />
+    <Resource Include="Assets\gametune.ico" />
+    <Resource Include="Assets\qr-*.png" />
+  </ItemGroup>
+</Project>

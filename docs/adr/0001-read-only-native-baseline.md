@@ -1,0 +1,15 @@
+# ADR 0001: Native read-only baseline
+
+**Status:** Accepted for Stage 0. Implementation and release verification are tracked separately. Revisit when Stage 2 proves its security boundary or supported platforms change.
+
+**Context:** The product must work offline, remain thin and native, prefer documented Windows interfaces, avoid mandatory downloads of hardware tools and earn confidence before changing system state. The first launchable artifact should require no admin rights.
+
+**Decision:** Use C# and WPF/MVVM on .NET 10 LTS, targeting Windows 11 x64. Use Win32 and bounded local WMI/CIM reads under the standard user. Avoid a third-party hardware DLL, direct register access, custom driver, and any write-capable provider. Keep minimal per-user JSON preferences and SQLite scan history using system `winsqlite3`; constrain DLL search to trusted Windows system locations. No overlay, Electron/WebView UI, telemetry, update worker, or checkout in Stage 1. Combine the logical modules into three production projects to avoid premature splitting.
+
+**Deployment:** Framework-dependent runs require the Windows Desktop Runtime; self-contained publishing is the portable candidate and requires re-publishing for runtime security servicing. Single-file publishing is a packaging option, not Native AOT or an installer. Do not trim WPF; bundle native runtime libraries with extraction enabled if the tested artifact needs one EXE. Windows inbox libraries remain OS requirements. No exact SDK, runtime, or product release version belongs in this decision until pinned and recorded by the build owner.
+
+**Alternatives:** WinUI adds deployment tradeoffs without resolving provider access; Electron violates native and footprint requirements. Vendor SDKs and privileged telemetry would improve coverage but increase the attack surface and distribution obligations; defer to capability-specific audits. Bundling SQLite would give a fixed native version but adds redistribution, scanning and update ownership; use Windows-serviced SQLite while baseline requirements permit it. A script-driven optimizer cannot meet the typed, journaled recovery model.
+
+**Consequences:** Sensor coverage varies; unavailable fields remain unavailable. Per-OS SQLite versions and supported SQLite features must be tested. There is no optimization gain, snapshot of Windows state, universal hardware support, or proof of smooth UX implied by the architecture. A future worker is a distinct security decision, not an extension of the current UI process.
+
+**Sources:** [.NET support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core), [.NET 10 supported operating systems](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md), [single-file deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview), [WPF trimming constraints](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/incompatibilities), [Windows inbox SQLite](https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/custom-versions).

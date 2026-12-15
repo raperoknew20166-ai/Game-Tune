@@ -1,0 +1,41 @@
+name: Bug report / Ошибка
+description: Something does not work as expected. / Что-то работает не так.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! You can write in English, Russian or Ukrainian.
+        Спасибо за отчёт! Можно писать на русском, украинском или английском.
+        Please do not attach memory dumps, serial numbers or personal paths. / Не прикладывайте дампы памяти, серийные номера и личные пути.
+  - type: input
+    id: version
+    attributes:
+      label: GameTune version / Версия GameTune
+      placeholder: 0.5.0-preview.5
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Версия Windows
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: CPU, GPU, motherboard / Процессор, видеокарта, плата
+      placeholder: Ryzen 5 7600, RTX 4060, ASUS TUF B650-PLUS
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Что случилось?
+      description: Steps to reproduce, what you expected and what you saw. / Шаги, что ожидали и что получили.
+    validations:
+      required: true
+  - type: textarea
+    id: screens
+    attributes:
+      label: Screenshots / Скриншоты
+      description: Optional. / По желанию.

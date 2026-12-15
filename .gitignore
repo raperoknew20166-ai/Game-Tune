@@ -1,0 +1,11 @@
+# Сборка
+.sdk/
+**/bin/
+**/obj/
+artifacts/
+*.user
+.vs/
+
+# Установщик
+GameTune-Setup-*.exe
+installer/art/*.png

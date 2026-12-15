@@ -1,0 +1,391 @@
+// Каталог твиков GameTune. Тексты: [en, ru, uk].
+// Recommended=true — входит в «одну кнопку». Всё откатывается: исходные значения пишутся в журнал перед изменением.
+// Часть значений реестра перенесена из WinUtil (MIT, Chris Titus Tech) — см. THIRD_PARTY_NOTICES.md.
+[
+  {
+    "id": "game-mode",
+    "category": "Gaming", "risk": "Low", "recommended": true,
+    "name": ["Game Mode on", "Игровой режим Windows", "Ігровий режим Windows"],
+    "description": [
+      "Windows gives the running game priority and pauses update installs and some background work while you play.",
+      "Windows отдаёт приоритет запущенной игре и не ставит обновления и часть фоновых задач во время игры.",
+      "Windows надає пріоритет запущеній грі й не встановлює оновлення та частину фонових задач під час гри."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\GameBar", "name": "AllowAutoGameMode", "type": "DWord", "value": "1" },
+      { "path": "HKCU\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "game-dvr-off",
+    "category": "Gaming", "risk": "Low", "recommended": true,
+    "name": ["Background game recording off", "Отключить фоновую запись игр", "Вимкнути фонову запис ігор"],
+    "description": [
+      "Xbox Game Bar can keep recording the last minutes of gameplay in the background, which costs FPS. Screenshots and the overlay itself keep working.",
+      "Xbox Game Bar может постоянно писать последние минуты игры в фоне, и это отнимает FPS. Скриншоты и само меню Game Bar продолжат работать.",
+      "Xbox Game Bar може постійно записувати останні хвилини гри у фоні, і це забирає FPS. Скриншоти й саме меню Game Bar працюватимуть далі."],
+    "registry": [
+      { "path": "HKCU\\System\\GameConfigStore", "name": "GameDVR_Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "name": "AppCaptureEnabled", "type": "DWord", "value": "0" },
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR", "name": "AllowGameDVR", "type": "DWord", "value": "0" }
+    ]
+  },
+  {
+    "id": "hags-on",
+    "category": "Gaming", "risk": "Low", "recommended": true, "reboot": true,
+    "name": ["Hardware-accelerated GPU scheduling", "Аппаратное планирование GPU", "Апаратне планування GPU"],
+    "description": [
+      "The graphics card manages its own memory queue. Required for DLSS Frame Generation on RTX 40/50. Windows ignores it on GPUs that do not support it. Takes effect after a restart.",
+      "Видеокарта сама управляет очередью задач. Нужно для DLSS Frame Generation на RTX 40/50. На неподдерживаемых видеокартах Windows просто игнорирует настройку. Работает после перезагрузки.",
+      "Відеокарта сама керує чергою задач. Потрібно для DLSS Frame Generation на RTX 40/50. На непідтримуваних відеокартах Windows просто ігнорує налаштування. Працює після перезавантаження."],
+    "registry": [
+      { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers", "name": "HwSchMode", "type": "DWord", "value": "2" }
+    ]
+  },
+  {
+    "id": "mouse-accel-off",
+    "category": "Gaming", "risk": "Low", "recommended": true, "reboot": true,
+    "name": ["Mouse acceleration off", "Отключить ускорение мыши", "Вимкнути прискорення миші"],
+    "description": [
+      "The cursor moves the same distance for the same hand movement, regardless of speed. Important for aiming in shooters. Takes effect after signing in again.",
+      "Курсор сдвигается на одно и то же расстояние при одинаковом движении руки, независимо от скорости. Важно для прицеливания в шутерах. Работает после повторного входа в систему.",
+      "Курсор зсувається на ту саму відстань за однакового руху руки, незалежно від швидкості. Важливо для прицілювання в шутерах. Працює після повторного входу в систему."],
+    "registry": [
+      { "path": "HKCU\\Control Panel\\Mouse", "name": "MouseSpeed", "type": "String", "value": "0" },
+      { "path": "HKCU\\Control Panel\\Mouse", "name": "MouseThreshold1", "type": "String", "value": "0" },
+      { "path": "HKCU\\Control Panel\\Mouse", "name": "MouseThreshold2", "type": "String", "value": "0" }
+    ]
+  },
+  {
+    "id": "games-priority",
+    "category": "Gaming", "risk": "Low", "recommended": true,
+    "name": ["Higher CPU and GPU priority for games", "Повышенный приоритет игр для CPU и GPU", "Підвищений пріоритет ігор для CPU і GPU"],
+    "description": [
+      "The multimedia scheduler reserves less CPU time for background tasks and gives games a higher class. The effect is small but harmless.",
+      "Планировщик мультимедиа оставляет фоновым задачам меньше процессорного времени и даёт играм более высокий класс. Эффект небольшой, но вреда нет.",
+      "Планувальник мультимедіа залишає фоновим задачам менше процесорного часу й дає іграм вищий клас. Ефект невеликий, але шкоди немає."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "SystemResponsiveness", "type": "DWord", "value": "10" },
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "GPU Priority", "type": "DWord", "value": "8" },
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "Priority", "type": "DWord", "value": "6" },
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "Scheduling Category", "type": "String", "value": "High" },
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games", "name": "SFIO Priority", "type": "String", "value": "High" }
+    ]
+  },
+  {
+    "id": "ultimate-power",
+    "category": "Gaming", "risk": "Low", "recommended": true, "desktopOnly": true,
+    "name": ["Ultimate Performance power plan", "План питания «Максимальная производительность»", "План живлення «Максимальна продуктивність»"],
+    "description": [
+      "Creates and turns on Microsoft's hidden plan without CPU power-saving delays. Idle power use rises slightly. Desktops only; skipped on dual-CCD X3D CPUs, where the AMD driver relies on core parking. Undo returns your previous plan.",
+      "Создаёт и включает скрытый план Microsoft без задержек энергосбережения процессора. В простое ПК потребляет чуть больше. Только для настольных ПК; не применяется на двухкристальных X3D, где драйвер AMD опирается на парковку ядер. Откат вернёт прежний план.",
+      "Створює й вмикає прихований план Microsoft без затримок енергозбереження процесора. У простої ПК споживає трохи більше. Лише для настільних ПК; не застосовується на двокристальних X3D, де драйвер AMD спирається на паркування ядер. Відкат поверне попередній план."],
+    "action": "ultimate-power"
+  },
+  {
+    "id": "power-throttling-off",
+    "category": "Gaming", "risk": "Medium", "desktopOnly": true,
+    "name": ["Power throttling off", "Отключить Power Throttling", "Вимкнути Power Throttling"],
+    "description": [
+      "Windows stops slowing down apps it considers background. Helps when a game or stream tool runs minimized. Raises power use.",
+      "Windows перестаёт замедлять приложения, которые считает фоновыми. Помогает, когда игра или программа для стрима свёрнута. Растёт энергопотребление.",
+      "Windows перестає сповільнювати застосунки, які вважає фоновими. Допомагає, коли гра чи програма для стриму згорнута. Зростає енергоспоживання."],
+    "registry": [
+      { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling", "name": "PowerThrottlingOff", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "background-apps-off",
+    "category": "Performance", "risk": "Low", "recommended": true,
+    "name": ["Store apps stop running in the background", "Запретить приложениям Store работать в фоне", "Заборонити застосункам Store працювати у фоні"],
+    "description": [
+      "Microsoft Store apps no longer wake up in the background. Regular programs (Steam, Discord) are not affected.",
+      "Приложения из Microsoft Store перестают просыпаться в фоне. Обычные программы (Steam, Discord) это не затрагивает.",
+      "Застосунки з Microsoft Store більше не прокидаються у фоні. Звичайних програм (Steam, Discord) це не стосується."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications", "name": "GlobalUserDisabled", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "widgets-off",
+    "category": "Performance", "risk": "Low", "recommended": true,
+    "name": ["Widgets and news feed off", "Отключить виджеты и ленту новостей", "Вимкнути віджети й стрічку новин"],
+    "description": [
+      "Removes the widgets board, which keeps a web process with news and weather in memory.",
+      "Убирает панель виджетов, которая держит в памяти веб-процесс с новостями и погодой.",
+      "Прибирає панель віджетів, яка тримає в пам'яті вебпроцес із новинами й погодою."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh", "name": "AllowNewsAndInterests", "type": "DWord", "value": "0" }
+    ]
+  },
+  {
+    "id": "delivery-optimization-off",
+    "category": "Performance", "risk": "Low", "recommended": true,
+    "name": ["Stop sharing updates with other PCs", "Не раздавать обновления другим ПК", "Не роздавати оновлення іншим ПК"],
+    "description": [
+      "Windows stops using your internet upload to send update files to other computers. Updates still download normally.",
+      "Windows перестаёт тратить ваш интернет на отправку файлов обновлений чужим компьютерам. Сами обновления скачиваются как обычно.",
+      "Windows більше не витрачає ваш інтернет на надсилання файлів оновлень чужим комп'ютерам. Самі оновлення завантажуються як звичайно."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "name": "DODownloadMode", "type": "DWord", "value": "0" }
+    ]
+  },
+  {
+    "id": "visual-effects",
+    "category": "Performance", "risk": "Low", "reboot": true,
+    "name": ["Visual effects: best performance", "Визуальные эффекты: наилучшее быстродействие", "Візуальні ефекти: найкраща швидкодія"],
+    "description": [
+      "Turns off animations, shadows and transparency in the interface. Windows looks plainer; noticeable only on weak PCs. Takes effect after signing in again.",
+      "Отключает анимации, тени и прозрачность интерфейса. Windows выглядит проще; заметно только на слабых ПК. Работает после повторного входа.",
+      "Вимикає анімації, тіні й прозорість інтерфейсу. Windows виглядає простіше; помітно лише на слабких ПК. Працює після повторного входу."],
+    "registry": [
+      { "path": "HKCU\\Control Panel\\Desktop", "name": "DragFullWindows", "type": "String", "value": "0" },
+      { "path": "HKCU\\Control Panel\\Desktop", "name": "MenuShowDelay", "type": "String", "value": "200" },
+      { "path": "HKCU\\Control Panel\\Desktop", "name": "UserPreferencesMask", "type": "Binary", "value": "9012038010000000" },
+      { "path": "HKCU\\Control Panel\\Desktop\\WindowMetrics", "name": "MinAnimate", "type": "String", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ListviewAlphaSelect", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ListviewShadow", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAnimations", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "name": "VisualFXSetting", "type": "DWord", "value": "3" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\DWM", "name": "EnableAeroPeek", "type": "DWord", "value": "0" }
+    ]
+  },
+  {
+    "id": "search-indexing-off",
+    "category": "Performance", "risk": "Medium", "reboot": true,
+    "name": ["Search indexing off", "Отключить индексирование поиска", "Вимкнути індексування пошуку"],
+    "description": [
+      "Stops the Windows Search service that scans files in the background. Searching files in Start and Explorer becomes much slower.",
+      "Останавливает службу Windows Search, которая сканирует файлы в фоне. Поиск файлов в «Пуске» и Проводнике станет заметно медленнее.",
+      "Зупиняє службу Windows Search, яка сканує файли у фоні. Пошук файлів у «Пуску» та Провіднику стане помітно повільнішим."],
+    "services": [ { "name": "WSearch", "start": "Disabled" } ]
+  },
+  {
+    "id": "hibernate-off",
+    "category": "Performance", "risk": "Low", "desktopOnly": true,
+    "name": ["Hibernation off", "Отключить гибернацию", "Вимкнути гібернацію"],
+    "description": [
+      "Deletes hiberfil.sys and frees disk space about the size of your RAM. Fast Startup also stops working, so a cold boot takes a few seconds longer.",
+      "Удаляет hiberfil.sys и освобождает на диске место размером примерно с оперативную память. Перестанет работать и быстрый запуск, поэтому холодный старт станет на пару секунд дольше.",
+      "Видаляє hiberfil.sys і звільняє на диску місце розміром приблизно з оперативну пам'ять. Перестане працювати й швидкий запуск, тож холодний старт стане на кілька секунд довшим."],
+    "action": "hibernate-off"
+  },
+  {
+    "id": "telemetry-off",
+    "category": "Privacy", "risk": "Low", "recommended": true,
+    "name": ["Reduce telemetry and ad tracking", "Сократить телеметрию и рекламное отслеживание", "Скоротити телеметрію та рекламне відстеження"],
+    "description": [
+      "Turns off the advertising ID, tailored experiences, ink and typing data collection, feedback prompts and the telemetry service with its scheduled tasks. Windows Update and Defender keep working.",
+      "Отключает рекламный идентификатор, персональные предложения, сбор данных о вводе текста, запросы отзывов и службу телеметрии с её задачами в планировщике. Windows Update и Defender продолжают работать.",
+      "Вимикає рекламний ідентифікатор, персональні пропозиції, збір даних про введення тексту, запити відгуків і службу телеметрії з її задачами в планувальнику. Windows Update і Defender працюють далі."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "name": "Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "name": "TailoredExperiencesWithDiagnosticDataEnabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy", "name": "HasAccepted", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Input\\TIPC", "name": "Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\InputPersonalization", "name": "RestrictImplicitInkCollection", "type": "DWord", "value": "1" },
+      { "path": "HKCU\\Software\\Microsoft\\InputPersonalization", "name": "RestrictImplicitTextCollection", "type": "DWord", "value": "1" },
+      { "path": "HKCU\\Software\\Microsoft\\InputPersonalization\\TrainedDataStore", "name": "HarvestContacts", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Personalization\\Settings", "name": "AcceptedPrivacyPolicy", "type": "DWord", "value": "0" },
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\DataCollection", "name": "AllowTelemetry", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Start_TrackProgs", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Siuf\\Rules", "name": "NumberOfSIUFInPeriod", "type": "DWord", "value": "0" }
+    ],
+    "services": [ { "name": "DiagTrack", "start": "Disabled" } ],
+    "tasks": [
+      "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser",
+      "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+      "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+      "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+      "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+      "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload"
+    ]
+  },
+  {
+    "id": "activity-history-off",
+    "category": "Privacy", "risk": "Low", "recommended": true,
+    "name": ["Activity history off", "Отключить журнал действий", "Вимкнути журнал дій"],
+    "description": [
+      "Windows stops recording and uploading which apps and files you open. Clipboard history keeps working.",
+      "Windows перестаёт записывать и отправлять, какие программы и файлы вы открываете. Журнал буфера обмена продолжает работать.",
+      "Windows більше не записує й не надсилає, які програми й файли ви відкриваєте. Журнал буфера обміну працює далі."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "EnableActivityFeed", "type": "DWord", "value": "1" },
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "PublishUserActivities", "type": "DWord", "value": "0" },
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "UploadUserActivities", "type": "DWord", "value": "0" }
+    ]
+  },
+  {
+    "id": "consumer-features-off",
+    "category": "Privacy", "risk": "Low", "recommended": true,
+    "name": ["No automatic installs of promoted apps", "Без автоустановки рекламируемых приложений", "Без автовстановлення рекламованих застосунків"],
+    "description": [
+      "Windows stops installing promoted games and apps (Candy Crush and the like) on its own.",
+      "Windows перестаёт сама ставить рекламируемые игры и приложения вроде Candy Crush.",
+      "Windows більше не встановлює сама рекламовані ігри й застосунки на кшталт Candy Crush."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "name": "DisableWindowsConsumerFeatures", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "ads-tips-off",
+    "category": "Privacy", "risk": "Low", "recommended": true,
+    "name": ["Tips, suggestions and ads off", "Отключить советы, предложения и рекламу", "Вимкнути поради, пропозиції й рекламу"],
+    "description": [
+      "Removes suggested apps in Start, \"tips and tricks\" pop-ups, ads in Settings and sync provider ads in Explorer.",
+      "Убирает предлагаемые приложения в «Пуске», всплывающие «советы», рекламу в «Параметрах» и рекламу облачных сервисов в Проводнике.",
+      "Прибирає пропоновані застосунки в «Пуску», спливні «поради», рекламу в «Параметрах» і рекламу хмарних сервісів у Провіднику."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338388Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-338389Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353694Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SubscribedContent-353696Enabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SystemPaneSuggestionsEnabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SilentInstalledAppsEnabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SoftLandingEnabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSyncProviderNotifications", "type": "DWord", "value": "0" }
+    ]
+  },
+  {
+    "id": "bing-search-off",
+    "category": "Privacy", "risk": "Low", "recommended": true,
+    "name": ["Web results in Start search off", "Убрать интернет-результаты из поиска «Пуска»", "Прибрати інтернет-результати з пошуку «Пуску»"],
+    "description": [
+      "Start search looks only on this PC and stops sending what you type to Bing. Search becomes faster.",
+      "Поиск в «Пуске» ищет только на этом ПК и не отправляет набранный текст в Bing. Поиск работает быстрее.",
+      "Пошук у «Пуску» шукає лише на цьому ПК і не надсилає набраний текст у Bing. Пошук працює швидше."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search", "name": "BingSearchEnabled", "type": "DWord", "value": "0" },
+      { "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer", "name": "DisableSearchBoxSuggestions", "type": "DWord", "value": "1" }
+    ],
+    "restartExplorer": true
+  },
+  {
+    "id": "windows-ai-off",
+    "category": "Privacy", "risk": "Low",
+    "name": ["Copilot and Recall off", "Отключить Copilot и Recall", "Вимкнути Copilot і Recall"],
+    "description": [
+      "Blocks the Copilot sidebar and Recall screen snapshots through Windows policies.",
+      "Запрещает боковую панель Copilot и снимки экрана Recall через политики Windows.",
+      "Забороняє бічну панель Copilot і знімки екрана Recall через політики Windows."],
+    "registry": [
+      { "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot", "name": "TurnOffWindowsCopilot", "type": "DWord", "value": "1" },
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableAIDataAnalysis", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "location-off",
+    "category": "Privacy", "risk": "Low", "reboot": true,
+    "name": ["Location off", "Отключить определение местоположения", "Вимкнути визначення місцезнаходження"],
+    "description": [
+      "Apps can no longer get your location. Weather, maps and Find My Device lose automatic location.",
+      "Приложения больше не смогут узнать ваше местоположение. Погода, карты и «Поиск устройства» перестанут определять его автоматически.",
+      "Застосунки більше не зможуть дізнатися ваше місцезнаходження. Погода, карти й «Пошук пристрою» перестануть визначати його автоматично."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location", "name": "Value", "type": "String", "value": "Deny" },
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}", "name": "SensorPermissionState", "type": "DWord", "value": "0" },
+      { "path": "HKLM\\SYSTEM\\Maps", "name": "AutoUpdateEnabled", "type": "DWord", "value": "0" }
+    ],
+    "services": [ { "name": "lfsvc", "start": "Disabled" } ]
+  },
+  {
+    "id": "wpbt-off",
+    "category": "Privacy", "risk": "Low", "reboot": true,
+    "name": ["Block vendor auto-install from firmware (WPBT)", "Запретить автоустановку софта из BIOS (WPBT)", "Заборонити автовстановлення софту з BIOS (WPBT)"],
+    "description": [
+      "Some motherboards (ASUS Armoury Crate, MSI Center) silently install their software from firmware after every Windows install. This blocks it.",
+      "Некоторые материнские платы (ASUS Armoury Crate, MSI Center) сами ставят свой софт из прошивки после каждой установки Windows. Это запрещает такую установку.",
+      "Деякі материнські плати (ASUS Armoury Crate, MSI Center) самі ставлять свій софт із прошивки після кожного встановлення Windows. Це забороняє таке встановлення."],
+    "registry": [
+      { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager", "name": "DisableWpbtExecution", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "device-metadata-off",
+    "category": "Privacy", "risk": "Low",
+    "name": ["No companion apps for new devices", "Без программ-компаньонов для новых устройств", "Без програм-компаньйонів для нових пристроїв"],
+    "description": [
+      "Plugging in a monitor, mouse or headset no longer pulls extra vendor apps from the internet. Drivers still install.",
+      "При подключении монитора, мыши или гарнитуры Windows не будет скачивать дополнительные программы производителя. Драйверы ставятся как обычно.",
+      "Під час підключення монітора, миші чи гарнітури Windows не завантажуватиме додаткові програми виробника. Драйвери встановлюються як звичайно."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata", "name": "PreventDeviceMetadataFromNetwork", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "end-task-taskbar",
+    "category": "Interface", "risk": "Low", "recommended": true,
+    "name": ["\"End task\" in the taskbar menu", "«Завершить задачу» в меню панели задач", "«Завершити задачу» в меню панелі завдань"],
+    "description": [
+      "Right-click a frozen game on the taskbar to close it without opening Task Manager.",
+      "Зависшую игру можно закрыть правым кликом по значку на панели задач, не открывая диспетчер задач.",
+      "Гру, що зависла, можна закрити правим кліком по значку на панелі завдань, не відкриваючи диспетчер завдань."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings", "name": "TaskbarEndTask", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "sticky-keys-off",
+    "category": "Interface", "risk": "Low", "recommended": true, "reboot": true,
+    "name": ["No Sticky Keys pop-ups", "Без окна залипания клавиш", "Без вікна залипання клавіш"],
+    "description": [
+      "Pressing Shift five times in a game no longer minimizes it with the Sticky Keys dialog. The accessibility features themselves stay available in Settings.",
+      "Пять нажатий Shift в игре больше не сворачивают её окном залипания клавиш. Сами специальные возможности остаются доступны в «Параметрах».",
+      "П'ять натискань Shift у грі більше не згортають її вікном залипання клавіш. Самі спеціальні можливості лишаються доступними в «Параметрах»."],
+    "registry": [
+      { "path": "HKCU\\Control Panel\\Accessibility\\StickyKeys", "name": "Flags", "type": "String", "value": "506" },
+      { "path": "HKCU\\Control Panel\\Accessibility\\Keyboard Response", "name": "Flags", "type": "String", "value": "122" },
+      { "path": "HKCU\\Control Panel\\Accessibility\\ToggleKeys", "name": "Flags", "type": "String", "value": "58" }
+    ]
+  },
+  {
+    "id": "show-file-extensions",
+    "category": "Interface", "risk": "Low",
+    "name": ["Show file extensions", "Показывать расширения файлов", "Показувати розширення файлів"],
+    "description": [
+      "Explorer shows .exe, .zip and other extensions. Makes it easier to spot fake \"photo.jpg.exe\" files.",
+      "Проводник показывает .exe, .zip и другие расширения. Так проще заметить поддельные файлы вроде «фото.jpg.exe».",
+      "Провідник показує .exe, .zip та інші розширення. Так легше помітити підроблені файли на кшталт «фото.jpg.exe»."],
+    "registry": [
+      { "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "HideFileExt", "type": "DWord", "value": "0" }
+    ],
+    "restartExplorer": true
+  },
+  {
+    "id": "classic-context-menu",
+    "category": "Interface", "risk": "Low",
+    "name": ["Classic right-click menu", "Классическое контекстное меню", "Класичне контекстне меню"],
+    "description": [
+      "Windows 11 shows the full right-click menu right away instead of \"Show more options\".",
+      "Windows 11 сразу показывает полное меню правого клика вместо пункта «Показать дополнительные параметры».",
+      "Windows 11 одразу показує повне меню правого кліку замість пункту «Показати додаткові параметри»."],
+    "registry": [
+      { "path": "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32", "name": "", "type": "String", "value": "" }
+    ],
+    "restartExplorer": true
+  },
+  {
+    "id": "detailed-bsod",
+    "category": "Interface", "risk": "Low", "reboot": true,
+    "name": ["Detailed blue screen", "Подробный синий экран", "Детальний синій екран"],
+    "description": [
+      "The blue screen shows technical parameters of the error instead of a sad smiley. Useful for tracking down crashes.",
+      "Синий экран показывает технические параметры ошибки вместо грустного смайлика. Полезно, чтобы найти причину сбоев.",
+      "Синій екран показує технічні параметри помилки замість сумного смайлика. Корисно, щоб знайти причину збоїв."],
+    "registry": [
+      { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "name": "DisplayParameters", "type": "DWord", "value": "1" },
+      { "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "name": "DisableEmoticon", "type": "DWord", "value": "1" }
+    ]
+  },
+  {
+    "id": "network-throttling-off",
+    "category": "Network", "risk": "Low", "reboot": true,
+    "name": ["Network throttling for multimedia off", "Отключить ограничение сети для мультимедиа", "Вимкнути обмеження мережі для мультимедіа"],
+    "description": [
+      "Windows stops limiting network packet processing while audio or video plays. Can help with ping spikes during voice chat on some network cards; on most PCs nothing changes.",
+      "Windows перестаёт ограничивать обработку сетевых пакетов, пока играет звук или видео. На некоторых сетевых картах помогает от скачков пинга при голосовом чате; на большинстве ПК ничего не меняется.",
+      "Windows більше не обмежує обробку мережевих пакетів, поки грає звук чи відео. На деяких мережевих картах допомагає від стрибків пінгу під час голосового чату; на більшості ПК нічого не змінюється."],
+    "registry": [
+      { "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile", "name": "NetworkThrottlingIndex", "type": "DWord", "value": "0xFFFFFFFF" }
+    ]
+  }
+]

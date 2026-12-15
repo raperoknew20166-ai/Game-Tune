@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../GameTune.Diagnostics/GameTune.Diagnostics.csproj" />
+    <ProjectReference Include="../GameTune.Windows/GameTune.Windows.csproj" />
+    <ProjectReference Include="../GameTune.Recovery/GameTune.Recovery.csproj" />
+    <ProjectReference Include="../GameTune.Benchmarks/GameTune.Benchmarks.csproj" />
+    <ProjectReference Include="../GameTune.Advisors/GameTune.Advisors.csproj" />
+  </ItemGroup>
+</Project>
